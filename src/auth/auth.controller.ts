@@ -29,11 +29,13 @@ register(@Body() body: any) {
 
     session.user = user;
 
-    return {
-      message: 'Login successful',
-      user,
-    };
-  }
+  return {
+    message: 'Login successful',
+    user: {
+      email,
+    },
+  };
+}
 
   @UseGuards(SessionGuard)
 @Get('profile')
